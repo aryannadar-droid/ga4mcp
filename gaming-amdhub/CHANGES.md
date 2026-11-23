@@ -10,17 +10,40 @@ export const NEW_HOME_V2 = …; // set to false, or build with VITE_NEW_HOME_V2=
 - **Flag off:** the homepage is exactly the locked build. The new code is dropped from the bundle (verified: no V2 strings in the output) and all 84 locked checks pass.
 - **Flag on:** the new sections render around the locked ones. All 84 locked checks still pass at 1440 × 900 and 390 × 844, `check:acceptance` passes, and all 58 new-layer checks pass.
 
+## Storyboard redesign (latest)
+
+Based on the reference sites (Arago, Oryzo, Amix, Insta360 Luna, MemoryQuest) and the *Homepage Flow* sheet of the experience plan. The *Decisions & Open Points* sheet was ignored, as asked.
+
+- **Look:** brand black / orange / gold stay in charge. Orange is still only for actions and gold for proof. Cyan, violet and magenta are used only as light: glows, the RGB rule under titles, card edges on hover, HUD kickers ("02 / 05 · INSIDE"), and a violet grid backdrop.
+- **Chip story hero** (`src/v2/ChipStory.tsx` + `src/v2/ChipSkeleton.tsx`, replaces `HeroV2.tsx`). It is one pinned scene, built from your two Ryzen 9000 reference images, with the scroll pacing of thewatch.60fps.fr.
+  - **Frame 0:** the merged hero (same headline, CTA, offer chip, footnote, View in 3D and story video) next to the assembled processor.
+  - **Exploded view:** the processor lifts apart into the seven layers of reference 1: heat spreader (AMD / RYZEN / 9000 Series), thermal interface layer, compute chiplets + I/O die, silicon interposer, package substrate and contact pins. Each has an orange dot, a leader line and the label copy from the image.
+  - **Compute chiplet:** the view zooms in and one chiplet opens into the five layers of reference 2: compute die, L3 cache layer, silicon interconnect, dielectric layer and chiplet package base. The three facts card from that image (Zen 5 cores · up to 96 MB L3 · high-speed interconnect) sits beside it.
+  - **Power:** the chiplet closes and glows orange. **Efficiency:** the processor re-assembles over cyan light and ends on "Will my game run?".
+  - It's all drawn in CSS 3D: die tiles and surface parts are inline SVG images, and the chiplet only mounts once the story starts. Phones show numbered dots on the layers with a matching numbered list in the caption. Screen readers get every layer as text, and reduced motion shows both exploded views as static diagrams.
+- **Radeon zoom** (`RadeonZoom.tsx`), the Insta360-style mid-page push-in. The card's shroud fades away and the view moves into the chip, lighting ray (cyan), AI (violet), FSR and video-memory zones, one caption at a time.
+- **Six USPs** (`Usps.tsx`): performance, FPS, low latency, visual quality, efficiency and upgradeability. Each has one line and one proof placeholder with a source.
+- **Compare side by side** (`CompareV2.tsx`): processor and graphics tabs; 2 columns on phones and 3 on desktop, picked with selects. Plain words and *Best for* come first, with *From ₹* below; full specs open on demand. *View sellers* picks the product in Find a seller. Fires `compare_view`.
+- **Take your build with you** (`BuildSummary.tsx`, inside Find a seller). It downloads a one-page HTML summary of the saved builder build, else the game-check match, else a starting build. The summary lists parts, specs, case size and exact seller links with UTM, plus a disclaimer. Fires `build_save {channel: download}`.
+- The phone bottom bar stays hidden while the chip story fills the screen.
+- To keep the *From ₹* cards in the first half of the page (acceptance check), the story is 470vh on desktop and 430svh on phones, and the Radeon zoom is 240svh. They sit at 49%, so adding sections above them will need the story shortened.
+- **Checks:** check:v2 96/96 (adds story stages, USPs, compare, build summary); check:locked 84/84 with the flag on and with it off; check:acceptance all pass. Lighthouse mobile on `/`: performance 91, accessibility 100.
+
 ## Page order with the flag on (no repeated sections)
 
-1. **Merged hero** (new design). Brought over from the original hero: live offer chip, claim footnote ¹ with its source line, and *View in 3D* (the original chip viewer).
-2. **New:** Presence band (four stats that count up)
-3. **Merged "What are you building?"** (new design, owns `#doors`). Brought over from the original doors: need-led line ("Play games without a graphics card."), the two-question quiz, the "Saved" badge, each door's page contents and budget.
-4. **New:** "Will my game run?" check
-5. **New:** Know what you're getting (three 30-second explainers)
-6. **New:** Builds from India's creators (sample data)
-7. **Original, unchanged:** From ₹ strip → FPS in your games → Build-your-PC journey → Guides
-8. **Merged Find a seller** (new quiet design, owns `#sellers`). Brought over from the original Sellers: product picker (shared with *View sellers* on the product cards), persona-first ordering, "Best match for you", verified ticks, kinds and seller CTAs.
-9. **New, phones only:** bottom bar with "Will my game run?" and "Find a seller"
+Follows the experience plan: hero → product story → USPs → paths → discovery → creator builds → compare → where to buy.
+
+1. **Chip story hero** (merged hero features kept)
+2. **New:** Radeon zoom
+3. **New:** Six USPs
+4. **New:** Presence band (four stats that count up)
+5. **Merged "What are you building?"** (new design, owns `#doors`). Brought over from the original doors: need-led line ("Play games without a graphics card."), the two-question quiz, the "Saved" badge, each door's page contents and budget.
+6. **New:** "Will my game run?" check
+7. **Original, unchanged:** From ₹ strip → FPS in your games → Build-your-PC journey
+8. **New:** Know what you're getting (three 30-second explainers) → Builds from India's creators (sample data) → Compare side by side
+9. **Original, unchanged:** Guides
+10. **Merged Find a seller** (new quiet design, owns `#sellers`), now with the build summary download. Brought over from the original Sellers: product picker (shared with *View sellers* on the product cards), persona-first ordering, "Best match for you", verified ticks, kinds and seller CTAs.
+11. **New, phones only:** bottom bar with "Will my game run?" and "Find a seller"
 
 ## Files added
 
@@ -33,7 +56,8 @@ export const NEW_HOME_V2 = …; // set to false, or build with VITE_NEW_HOME_V2=
 | `src/v2/lib.ts` | `trackV2` (same payload shape as the locked `track`), seller links with `utm_campaign` = persona id or `home`, build matching, plain-words levels, count-up |
 | `src/v2/v2.css` | New look and feel, scoped to `.v2`: black `#07080A`, orange `#FF6A13`, gold `#D4A64A`, light gold `#F2D58A`, off-white `#F3F1EC`; thumb-sized chips |
 | `src/v2/HomeV2.tsx` | `HomeV2Lead` (sections 1–6) and `HomeV2Tail` (seller list + phone bar) |
-| `src/v2/HeroV2.tsx` | Hero: eyebrow, headline with orange "AMD", sub, one orange action plus an outline story button, glowing chip with three floating tags. No prices, Buy Now or product boxes |
+| `src/v2/ChipStory.tsx` | Pinned chip-story hero (replaced the earlier `HeroV2.tsx`): headline with orange "AMD", one orange action, story button, three floating tags, then the scroll-led chip dissection |
+| `src/v2/RadeonZoom.tsx`, `Usps.tsx`, `CompareV2.tsx`, `BuildSummary.tsx` | Storyboard sections (see above) |
 | `src/v2/PresenceBand.tsx` | Four gold stat tiles with sources; count-up on scroll; `presence_view` at 50% visible |
 | `src/v2/DoorsV2.tsx` | Three doors (stacked full-width on phones) to the existing persona pages |
 | `src/v2/GameCheck.tsx` | Games, screen and budget → Ryzen + Radeon pair, plain-words bars (labelled illustrative), streaming line, See the full build / Save / Share on WhatsApp |
@@ -66,10 +90,11 @@ No other locked file was changed. Event names are reused, not edited: the locked
 | Event | Params from the brief | Also sent, so existing reports keep working |
 | --- | --- | --- |
 | `presence_view` *(new)* | `page` | `section` |
+| `compare_view` *(reused)* | `compared`, `product` | `section: v2_compare`, `build` (tab) |
 | `explainer_play` *(new)* | `video_id`, `percent_watched` | `section` |
 | `persona_select` *(reused)* | `persona_id` | `persona`, `section: persona_doors`, `method` (`door` / `quiz` / `need_line`), same values as the original doors |
 | `game_check` *(reused)* | `game`, `screen`, `budget_band` | `build_id`, `product`, `resolution`, `section` |
-| `build_save` / `build_share` *(reused)* | `build_id`, `channel` (`device` / `whatsapp` / `copy`) | `build`, `method`, `section` |
+| `build_save` / `build_share` *(reused)* | `build_id`, `channel` (`device` / `whatsapp` / `copy` / `download`) | `build`, `method`, `section` |
 | `partner_click` *(reused)* | `partner_name`, `partner_type`, `product`, `persona_id` | `seller_name`, `link_url`, `utm_campaign`, `section: sellers` (same as the original section) |
 | `builder_start` *(locked event, unchanged)* | — | Fired by "See the full build →" with `section: v2_game_check` |
 
@@ -114,6 +139,8 @@ For each one, the version currently live leaves the locked feature untouched.
 - **B:** set an end date, or hide the chip while the flag is on.
 
 ## Content notes (not locked, but please check)
+
+- **Chip skeleton labels** are used exactly as in your reference images; please have AMD confirm them. Desktop Ryzen 9000 chips connect their chiplets through the organic package substrate, not a *silicon interposer*. The *L3 cache layer under the compute die* matches the X3D chips (2nd-gen 3D V-Cache), not every Ryzen 9000. "Up to 96 MB L3" holds for the Ryzen 7 9800X3D; the 9950X3D has 128 MB. All of this copy is in `chipStory` in `src/v2/content.ts`.
 
 - **Hero sub copy:** "The same AMD chips inside PlayStation 5, Xbox Series X|S and Steam Deck…". The consoles and Steam Deck use custom AMD chips, not the same chips as Ryzen / Radeon PC parts. Suggested: "AMD chips also power PlayStation 5…". Your exact copy is live and editable in `src/v2/content.ts`.
 - **Stats** (97.9M, 45%, 3,000, 1 in 4) are used as supplied with their sources; I haven't verified them.

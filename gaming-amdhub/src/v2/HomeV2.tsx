@@ -4,7 +4,10 @@ import { DoorsV2 } from './DoorsV2';
 import { Explainers } from './Explainers';
 import { FindSeller } from './FindSeller';
 import { GameCheck } from './GameCheck';
-import { HeroV2 } from './HeroV2';
+import { ChipStory } from './ChipStory';
+import { CompareV2 } from './CompareV2';
+import { RadeonZoom } from './RadeonZoom';
+import { Usps } from './Usps';
 import { PhoneActionBar } from './PhoneActionBar';
 import { PresenceBand } from './PresenceBand';
 
@@ -12,7 +15,7 @@ import { PresenceBand } from './PresenceBand';
 export function HomeV2Hero() {
   return (
     <div className="v2" data-layer="home-v2">
-      <HeroV2 />
+      <ChipStory />
     </div>
   );
 }
@@ -21,11 +24,22 @@ export function HomeV2Hero() {
 export function HomeV2Lead() {
   return (
     <div className="v2" data-layer="home-v2">
+      <RadeonZoom />
+      <Usps />
       <PresenceBand />
       <DoorsV2 />
       <GameCheck />
+    </div>
+  );
+}
+
+/** NEW_HOME_V2 · after the locked strip / FPS / build journey: explainers, creator builds, compare. */
+export function HomeV2Mid() {
+  return (
+    <div className="v2" data-layer="home-v2">
       <Explainers />
       <CreatorBuilds />
+      <CompareV2 />
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { gameCheck as G, type BudgetBand, type Screen } from './content';
 
 /* ---------- tracking ---------- */
 
-export type V2Event = 'presence_view' | 'explainer_play' | 'persona_select' | 'game_check' | 'build_save' | 'build_share' | 'partner_click';
+export type V2Event = 'presence_view' | 'explainer_play' | 'persona_select' | 'game_check' | 'build_save' | 'build_share' | 'partner_click' | 'compare_view';
 
 /**
  * Pushes in the same shape as the locked track() ({ event, persona, ...params }) so existing

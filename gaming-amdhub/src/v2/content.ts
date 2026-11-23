@@ -229,3 +229,129 @@ export const anchors = {
   seller: 'sellers',
   presence: 'v2-presence',
 };
+
+/* ------------------------------------------------------------------ */
+/* Storyboard (hero chip story, Radeon zoom, USPs, compare, summary)   */
+/* Figures stay [__] / [source] until validated test data is supplied. */
+/* ------------------------------------------------------------------ */
+
+export type StoryStage = 'hero' | 'reveal' | 'inside' | 'zoom' | 'power' | 'efficiency';
+
+/** The pinned chip story that opens the homepage (pattern: one object, dissected as you scroll). */
+export const chipStory = {
+  scrollHint: 'Scroll to look inside',
+  stages: [
+    { id: 'reveal' as StoryStage, kicker: 'Reveal', title: 'Meet the chip inside your next PC.', line: 'One Ryzen processor runs your game, your stream and your chat at the same time.' },
+    { id: 'inside' as StoryStage, kicker: 'Exploded view', title: 'Built in layers. Each one has a job.', line: 'From the metal lid to the pins: what every layer of a Ryzen 9000 Series processor does.' },
+    { id: 'zoom' as StoryStage, kicker: 'Compute chiplet', title: 'Now open one chiplet.', line: 'This is where your game actually runs: cores, cache and the links between them.' },
+    { id: 'power' as StoryStage, kicker: 'Power', title: 'Frames you can feel.', line: 'Every layer working together, so the game keeps up with you.' },
+    { id: 'efficiency' as StoryStage, kicker: 'Efficiency', title: 'Cooler, quieter, ready to upgrade.', line: 'More work per watt, and an AM5 socket that takes the next Ryzen.' },
+  ],
+  /** Lid text on the heat spreader. */
+  lid: { brand: 'AMD', name: 'RYZEN', series: '9000 Series' },
+  /** Processor skeleton, top to bottom (exploded view). Copy as supplied in the client reference. */
+  layers: [
+    { id: 'lid', title: 'Heat spreader', line: 'Dissipates heat efficiently for sustained performance.' },
+    { id: 'tim', title: 'Thermal interface layer', line: 'Transfers heat from the chip die to the heat spreader.' },
+    { id: 'chiplets', title: 'Compute chiplets', line: 'High-performance cores (Zen 5 architecture).' },
+    { id: 'io', title: 'I/O die', line: 'Handles memory, PCIe and connectivity.' },
+    { id: 'interposer', title: 'Silicon interposer', line: 'Connects chiplets and manages high-speed data flow.' },
+    { id: 'substrate', title: 'Package substrate', line: 'Routes signals to the pins with high integrity.' },
+    { id: 'pins', title: 'Contact pins', line: 'Deliver power and data to your system.' },
+  ],
+  /** One compute chiplet, expanded (top to bottom). Copy as supplied in the client reference. */
+  chiplet: {
+    label: 'Compute chiplet: expanded view',
+    layers: [
+      { id: 'die', title: 'Compute die', line: 'The actual CPU cores, cache and logic.' },
+      { id: 'l3', title: 'L3 cache layer', line: 'Shared cache for high-speed data access (up to 96 MB).' },
+      { id: 'interconnect', title: 'Silicon interconnect', line: 'Moves data between cores and cache.' },
+      { id: 'dielectric', title: 'Dielectric layer', line: 'Insulation and signal integrity.' },
+      { id: 'base', title: 'Chiplet package base', line: 'Structural support for the chiplet.' },
+    ],
+    facts: [
+      { icon: 'cores', text: 'Zen 5 cores' },
+      { icon: 'cache', text: 'Up to 96 MB L3 cache' },
+      { icon: 'link', text: 'High-speed interconnect' },
+    ],
+  },
+  power: [
+    { value: 'Up to [__]%', label: 'more FPS in [__] vs [__]', source: '[source], [date]' },
+    { value: '[__] ms', label: 'lower click-to-screen delay with Radeon Anti-Lag', source: '[source], [date]' },
+    { value: 'Up to [__] GHz', label: 'boost clock on [__]', source: '[source], [date]' },
+  ],
+  efficiency: [
+    { value: 'Up to [__]%', label: 'more performance per watt vs [__]', source: '[source], [date]' },
+    { value: '[__] W', label: 'typical gaming power for [__]', source: '[source], [date]' },
+    { value: 'AM5', label: 'socket that takes future Ryzen chips', source: '[source], [date]' },
+  ],
+  cta: 'Will my game run?',
+  staticTitle: 'Inside a Ryzen processor',
+};
+
+/** Mid-page zoom into a Radeon card (pattern: the camera pushes into the product as you scroll). */
+export const radeonZoom = {
+  kicker: 'Radeon',
+  title: 'Now look closer at the card that draws the game.',
+  steps: [
+    { id: 'ray', title: 'Ray accelerators', line: 'Light, shadows and reflections that behave like the real thing.' },
+    { id: 'ai', title: 'AI accelerators', line: 'Help FSR 4 rebuild each frame sharper and faster.' },
+    { id: 'fsr', title: 'FSR 4', line: 'More frames in the games that support it.' },
+    { id: 'vram', title: '16 GB video memory', line: 'Room for high-detail textures (Radeon RX 9070 series).' },
+  ],
+  label: 'RADEON',
+};
+
+/** Six USPs in a consumable format. Proof lines stay placeholders until validated. */
+export const usps = {
+  kicker: 'Why AMD',
+  title: 'Six reasons, in plain words.',
+  items: [
+    { id: 'performance', title: 'Performance', line: 'Ryzen and Radeon are built to work as one.', proof: `Up to ${'[__]'}% faster in ${'[__]'}`, source: '[source], [date]' },
+    { id: 'fps', title: 'FPS', line: 'Frames you can feel, not just count.', proof: `${'[__]'} FPS in Valorant at 1080p`, source: '[source], [date]' },
+    { id: 'latency', title: 'Low latency', line: 'Radeon Anti-Lag shortens the gap between click and shot.', proof: `Up to ${'[__]'}% lower latency`, source: '[source], [date]' },
+    { id: 'visuals', title: 'Visual quality', line: 'FSR 4 and ray tracing for sharper, richer worlds.', proof: `${'[__]'} games support FSR 4`, source: '[source], [date]' },
+    { id: 'efficiency', title: 'Efficiency', line: 'More frames per watt: a cooler, quieter room.', proof: `Up to ${'[__]'}% better performance per watt`, source: '[source], [date]' },
+    { id: 'upgrade', title: 'Upgradeability', line: 'AM5: swap the chip later, keep the board.', proof: 'AM5 support through [__]', source: '[source], [date]' },
+  ],
+};
+
+/** Side-by-side compare (pattern: pick products, plain words first, full specs on demand). */
+export const compareV2 = {
+  kicker: 'Compare',
+  title: 'Compare side by side',
+  sub: 'Pick two or three. Plain words first; full specs when you want them.',
+  tabs: [
+    { id: 'cpu', label: 'Processors', products: ['r5-8600g', 'r5-7500f', 'r7-5700x3d', 'r9-9900x', 'r9-9950x3d'] as ProductId[], defaults: ['r5-7500f', 'r7-5700x3d', 'r9-9950x3d'] as ProductId[] },
+    { id: 'gpu', label: 'Graphics', products: ['rx-9060xt-8', 'rx-9060xt-16', 'rx-9070', 'rx-9070xt'] as ProductId[], defaults: ['rx-9060xt-8', 'rx-9070', 'rx-9070xt'] as ProductId[] },
+  ],
+  plain: {
+    'r5-8600g': { line: 'Plays games on its own graphics; add a card later.', bestFor: 'First PC, esports' },
+    'r5-7500f': { line: 'Six fast cores; pair it with a graphics card.', bestFor: '1080p gaming builds' },
+    'r7-5700x3d': { line: 'Extra on-chip memory for smoother games on AM4.', bestFor: 'Upgrading an AM4 PC' },
+    'r9-9900x': { line: 'Twelve cores for work that waits on the processor.', bestFor: 'Editing, code, streaming' },
+    'r9-9950x3d': { line: 'Sixteen cores plus 3D V-Cache: work and play.', bestFor: 'Creators who game' },
+    'rx-9060xt-8': { line: 'Smooth 1080p in most new games.', bestFor: '1080p' },
+    'rx-9060xt-16': { line: 'Same card, double the video memory.', bestFor: '1080p, high detail' },
+    'rx-9070': { line: '16 GB for higher settings and 1440p.', bestFor: '1440p' },
+    'rx-9070xt': { line: 'The fastest card here, with 16 GB.', bestFor: '1440p and 4K' },
+  } as Record<ProductId, { line: string; bestFor: string }>,
+  rows: { line: 'In plain words', bestFor: 'Best for', specs: 'Key specs', price: 'From' },
+  pick: 'Product',
+  seeSpecs: 'See full specs',
+  hideSpecs: 'Hide full specs',
+  sellers: 'View sellers',
+};
+
+/** Downloadable build summary in the "Where to buy" section. */
+export const buildSummary = {
+  title: 'Take your build with you',
+  line: 'A one-page summary of your build: parts, specs, fit check and seller links. Handy for comparing prices or showing a shop.',
+  cta: 'Download build summary',
+  done: 'Downloaded. Open it in any browser, or print it.',
+  sourceSaved: 'From your saved build',
+  sourceMatch: 'From your game check',
+  sourceDefault: 'A starting build (Smooth 1080p). Save your own in the builder.',
+  fileName: 'amd-build-summary.html',
+  disclaimer: 'Prices and FPS are placeholders until verified. Confirm specs on AMD.com before buying.',
+};

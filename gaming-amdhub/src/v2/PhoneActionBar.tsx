@@ -36,7 +36,9 @@ export function PhoneActionBar() {
       const heroGone = !cta || cta.getBoundingClientRect().bottom < 0;
       const g = game?.getBoundingClientRect();
       const inCheck = !!g && g.top < vh * 0.75 && g.bottom > vh * 0.25;
-      setShow(heroGone && !inCheck);
+      const story = document.querySelector('[data-story]')?.getBoundingClientRect();
+      const inStory = !!story && story.bottom > vh * 0.4;
+      setShow(heroGone && !inCheck && !inStory);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);

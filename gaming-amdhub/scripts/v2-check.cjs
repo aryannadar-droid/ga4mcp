@@ -40,7 +40,22 @@ const ok = (c, m) => (c ? passes++ : (fails.push(m), console.log('FAIL ' + m)));
     const hero = '[aria-labelledby="v2-hero-title"]';
     const heroText = await p.$eval(hero, (s) => s.innerText);
     ok(!/₹|buy now/i.test(heroText) && !(await p.$(hero + ' img')), t('no prices, Buy Now or product boxes in the new hero'));
-    ok((await p.$$(hero + ' li')).length === 3, t('three floating tags'));
+    ok((await p.$$(hero + ' [data-hero-tags] li')).length === 3, t('three floating tags'));
+
+    // chip story: scroll reveals the chip, takes it apart, then power and efficiency
+    const story = await p.evaluate(() => { const s = document.querySelector('[data-story]'); return { top: s.offsetTop, h: s.offsetHeight }; });
+    const at = async (f) => { await p.evaluate((y) => window.scrollTo(0, y), story.top + (story.h - h) * f); await p.waitForTimeout(500); };
+    await at(0.38);
+    ok(await p.isVisible('text=Built in layers. Each one has a job.'), t('story: "inside" stage caption'));
+    await at(0.79);
+    ok(await p.isVisible('text=Frames you can feel.'), t('story: power stage'));
+    await at(0.95);
+    ok(await p.isVisible('[data-story] button:has-text("Will my game run?")'), t('story: efficiency stage ends on the game check'));
+    ok((await p.$$('[data-story] .sr-only h2')).length === 5, t('story: full text for screen readers'));
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.waitForTimeout(300);
+    ok((await p.$$('[aria-labelledby="v2-radeon-title"]')).length === 1, t('Radeon zoom section'));
+    ok((await p.$$('[aria-labelledby="v2-usps-title"] li')).length === 6, t('six USP tiles'));
 
     // merged sections: no repeats of the old design, and each merged section keeps the old features
     ok((await p.$$('#hero-title')).length === 0 && (await p.$$('h1')).length === 1, t('one hero only (old hero merged)'));
@@ -110,6 +125,24 @@ const ok = (c, m) => (c ? passes++ : (fails.push(m), console.log('FAIL ' + m)));
     await p.click('[aria-labelledby="v2-creators-title"] article >> nth=0 >> button:has-text("Copy build")');
     const cp = find('build_share').pop();
     ok(cp && cp.channel === 'copy' && cp.build_id === 'sample-1', t('Copy build → build_share {channel: copy}'));
+
+    // compare side by side
+    await p.locator('#v2-compare').scrollIntoViewIfNeeded();
+    const cols = await p.$$eval('#v2-compare article', (as) => as.filter((a) => a.offsetParent).length);
+    ok(cols === (tag === 'phone' ? 2 : 3), t(`compare shows ${tag === 'phone' ? 2 : 3} columns (${cols})`));
+    await p.selectOption('#v2-compare article >> nth=0 >> select', 'r5-8600g');
+    const cv = find('compare_view').pop();
+    ok(cv && cv.compared.startsWith('r5-8600g') && cv.layer === 'home_v2', t('compare_view on change'));
+    await p.click('#v2-compare button:has-text("See full specs")');
+    ok(await p.isVisible('#v2-compare >> text=6 cores, 12 threads, up to 5.0 GHz >> nth=0'), t('compare: full specs on demand'));
+    await p.click('#v2-compare article >> nth=0 >> button:has-text("View sellers")');
+    await p.waitForTimeout(900);
+    ok((await p.$eval('#sellers select', (s) => s.value)) === 'r5-8600g', t('compare: View sellers picks the product'));
+    // build summary download
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#sellers button:has-text("Download build summary")')]);
+    ok(dl.suggestedFilename() === 'amd-build-summary.html', t('build summary downloads'));
+    const bsd = find('build_save').pop();
+    ok(bsd && bsd.channel === 'download' && !!bsd.build_id, t('build_save {channel: download}'));
 
     // find a seller: exact pages + utm_campaign=home (no persona yet)
     const links = await p.$$eval('#sellers a', (as) => as.map((a) => a.href));

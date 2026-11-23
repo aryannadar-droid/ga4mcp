@@ -103,3 +103,115 @@
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Storyboard look: brand stays black · orange (actions) · gold (proof) */
+/* RGB neon is LIGHT only: glows, edge lighting, rules, die zones.      */
+/* Never on buttons, never instead of orange for the main action.      */
+/* ------------------------------------------------------------------ */
+.v2 {
+  --v2-cyan: #2ee6ff;
+  --v2-violet: #8b5cff;
+  --v2-magenta: #ff3dcb;
+  --v2-rgb: linear-gradient(90deg, var(--v2-cyan), var(--v2-violet) 50%, var(--v2-magenta));
+}
+
+/* HUD kicker: "■ 02 / 05 · INSIDE" */
+.v2-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 12px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.v2-kicker::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--v2-gold-soft);
+  box-shadow: 0 0 10px var(--v2-gold-soft);
+}
+.v2-kicker b {
+  color: var(--v2-text);
+  font-weight: 600;
+}
+/* Thin RGB rule under section titles (arcade gradient line) */
+.v2-rule {
+  height: 2px;
+  width: 120px;
+  background: var(--v2-rgb);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--v2-violet) 60%, transparent);
+  border-radius: 2px;
+}
+/* Neon text glow for big display words (gold-soft or text colour) */
+.v2-neon {
+  text-shadow:
+    0 0 18px color-mix(in srgb, var(--v2-gold-soft) 45%, transparent),
+    0 0 42px color-mix(in srgb, var(--v2-orange) 25%, transparent);
+}
+/* Grid + vignette backdrop for story stages */
+.v2-gridbg {
+  background:
+    radial-gradient(70% 60% at 50% 55%, transparent 40%, var(--v2-black) 100%),
+    linear-gradient(color-mix(in srgb, var(--v2-violet) 9%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, color-mix(in srgb, var(--v2-violet) 9%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(60% 50% at 50% 60%, #120d26, var(--v2-black) 70%);
+}
+/* Card with RGB edge light on hover/focus (opacity-only transition) */
+.v2-card-rgb {
+  position: relative;
+  isolation: isolate;
+}
+.v2-card-rgb::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--v2-rgb);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+.v2-card-rgb:hover::before,
+.v2-card-rgb:focus-within::before {
+  opacity: 1;
+}
+.v2-card-rgb:hover,
+.v2-card-rgb:focus-within {
+  border-color: transparent;
+}
+/* Stage captions fade in when they become the active stage (fill-mode backwards: never stuck hidden) */
+.v2-stage-in {
+  animation: v2-stage-in 520ms var(--ease-out) backwards;
+}
+@keyframes v2-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* ---------- CSS-3D chip (isometric) ---------- */
+.chip3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(var(--rz, -38deg));
+}
+.chip3d > .ly {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+/* billboard: labels inside a layer turn back to face the screen */
+.chip3d .bill {
+  transform-style: preserve-3d;
+  transform: rotateZ(calc(-1 * var(--rz, -38deg))) rotateX(-58deg);
+  transform-origin: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-stage-in {
+    animation: none;
+  }
+}

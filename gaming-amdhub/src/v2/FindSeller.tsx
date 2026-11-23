@@ -4,6 +4,7 @@ import { selectedProduct } from '../lib/sellers';
 import { ExternalIcon, VerifiedIcon } from '../components/Icons';
 import { findSeller as F } from './content';
 import { campaignV2, sellerHrefV2, trackV2 } from './lib';
+import { BuildSummary } from './BuildSummary';
 
 /**
  * Find a seller — merged section. New quiet design plus everything the original Sellers had:
@@ -93,6 +94,7 @@ export function FindSeller() {
             );
           })}
         </ul>
+        <BuildSummary />
       </div>
     </section>
   );

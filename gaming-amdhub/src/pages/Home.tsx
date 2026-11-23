@@ -8,7 +8,7 @@ import { BuildTeaser } from '../sections/BuildTeaser';
 import { Sellers } from '../sections/Sellers';
 import { Guides } from '../sections/Guides';
 import { NEW_HOME_V2 } from '../flags';
-import { HomeV2Hero, HomeV2Lead, HomeV2Tail } from '../v2/HomeV2';
+import { HomeV2Hero, HomeV2Lead, HomeV2Mid, HomeV2Tail } from '../v2/HomeV2';
 
 export default function Home() {
   useBarSections(sectionBar.home);
@@ -25,6 +25,7 @@ export default function Home() {
         <ProductStrip />
         <FpsSection />
         <BuildTeaser />
+        <HomeV2Mid />
         <Guides />
         <HomeV2Tail />
       </main>
