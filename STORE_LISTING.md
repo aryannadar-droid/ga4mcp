@@ -47,3 +47,76 @@ WhoseMyTG has no servers and collects nothing. It sends only public page text to
 Scores and "educated guesses" are AI judgement from the website, so validate them with real data before you spend the media budget.
 
 Made by Aarya.
+
+---
+
+# Privacy practices tab (paste each into its box)
+
+**Single purpose:**
+WhoseMyTG has one purpose: it reads the public content of the website in the user's current tab and uses the user's own AI key to generate target-group (TG) analysis and marketing outputs for that brand, shown in Chrome's side panel.
+
+**activeTab:**
+Used to access the tab the user is viewing when they click the extension, so it can read that brand's page after the user clicks "Find my TGs".
+
+**scripting:**
+Used to run a read-only script in the current tab that extracts the visible page text, headings, links, buttons and product details. The script does not change the page.
+
+**tabs:**
+Used to read the current tab's URL, title and favicon, so the side panel can show which site is being analysed and stay in sync when the user switches tabs. Also used to capture a screenshot of the visible tab when the user clicks "Annotate my screen".
+
+**sidePanel:**
+The extension's whole interface lives in Chrome's side panel, which opens when the user clicks the toolbar icon.
+
+**storage:**
+Stores the user's settings on their own device: chosen AI provider, their API key, model, market, language and number of TGs. Nothing is sent to the developer.
+
+**unlimitedStorage:**
+Stores the history of past analyses on the user's device (up to 8 per brand, including results and optional screenshots), which can exceed the default storage quota. The data never leaves the browser.
+
+**Host permission use:**
+Fixed host permissions are only the AI providers the user can choose (Groq, Google Gemini, OpenAI, Anthropic, OpenRouter, Mistral, DeepSeek, xAI), so the extension can send the page text to the provider the user picked, with the user's own key. Access to other websites is optional and requested at runtime, per site, only when the user clicks "Find my TGs" on that site. It is used to read that site's public pages, and for a custom AI endpoint if the user sets one.
+
+**Remote code:** No, I am not using remote code. (All code is in the package; the slides library is bundled.)
+
+**Data usage — tick these:**
+- Website content: YES (public page text is sent to the AI provider the user selects, to generate the analysis)
+- Authentication information: YES (the user's own AI API key, stored locally and sent only to that provider)
+- Everything else (personally identifiable info, health, financial, communications, location, web history, user activity): NO
+
+Then tick all three certifications:
+- I do not sell or transfer user data to third parties, outside of the approved use cases
+- I do not use or transfer user data for purposes unrelated to my item's single purpose
+- I do not use or transfer user data to determine creditworthiness or for lending purposes
+
+**Privacy policy URL:** publish the text below anywhere public (a Google Doc set to "Anyone with the link", Notion page, GitHub page) and paste its link.
+
+---
+
+# Privacy policy (publish this, then link it)
+
+WhoseMyTG Privacy Policy — made by Aarya
+
+WhoseMyTG does not collect, store or sell any personal data. The developer runs no servers and receives no data.
+
+What the extension handles:
+- Website content: when you click "Find my TGs", the public text of the website in your current tab is sent directly from your browser to the AI provider you selected (e.g. Groq, Google Gemini, OpenAI, Anthropic), using your own API key, to generate the analysis.
+- Your API key: stored only in your browser's local extension storage and sent only to the provider it belongs to.
+- Settings and history: stored only in your browser. Uninstalling the extension deletes them.
+
+Each AI provider handles the content under its own privacy policy. Do not enter confidential information in the optional context box; some free AI tiers may use submitted content to improve their models.
+
+Contact: [your contact email]
+
+---
+
+# Store listing tab
+
+- **Category:** Productivity → Tools
+- **Language:** English
+- **Icon:** upload `whosemytg/icons/icon128.png`
+- **Screenshots:** upload `store/screenshot-1.png` to `screenshot-4.png` (1280×800)
+- **Detailed description:** the "Detailed description" section above
+
+# Account settings page (not the item page)
+
+- Add a publisher contact email, then click the verification link Google emails you. Publishing stays blocked until it's verified.
