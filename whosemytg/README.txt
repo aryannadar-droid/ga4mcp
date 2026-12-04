@@ -1,4 +1,4 @@
-WHOSEMYTG v0.7.1 - how to load it in Chrome
+WHOSEMYTG v0.7.2 - how to load it in Chrome
 
 1. Unzip this folder somewhere permanent (Chrome reads from it every time, so don't delete it).
 2. In Chrome, open chrome://extensions
@@ -73,3 +73,7 @@ Good to know:
 - Search phrases have no volumes: check them in your keyword tool before planning around them.
 - Groq's free tier reads less of each site (per-minute token cap). Use Gemini or a paid key for big sites.
 - Sites that load their content with JavaScript can come back thin. The extension reads the page you have open as rendered, plus a few other pages fetched directly.
+
+Credits:
+- Built by Aarya.
+- Slides export uses PptxGenJS (MIT licence, see vendor/pptxgenjs-LICENSE.txt).

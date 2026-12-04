@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "WhoseMyTG",
-  "version": "0.7.1",
+  "version": "0.7.2",
+  "author": "Aarya",
   "description": "Find a brand's target groups from its website, ranked by buy-intent, with reasons to buy, ad angles and landing-page ideas.",
   "permissions": [
     "sidePanel",
