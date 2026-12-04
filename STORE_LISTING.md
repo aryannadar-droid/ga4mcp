@@ -39,7 +39,7 @@ WORK THE RESULTS
 • A citation checklist showing every page the AI read and which claims cite it
 
 BRING YOUR OWN AI KEY
-Works with Groq, Google Gemini, OpenAI, Anthropic Claude, OpenRouter, Mistral, DeepSeek, xAI Grok, or any OpenAI-compatible endpoint. Groq, Gemini and Mistral have free tiers. Your key stays in your browser and is sent only to the provider you choose.
+Works with most major AI providers, including several with free tiers, plus any OpenAI-compatible endpoint. Pick one in Settings and paste your key. Your key stays in your browser and is sent only to the provider you choose.
 
 PRIVACY
 WhoseMyTG has no servers and collects nothing. It sends only public page text to the AI provider you pick. Settings and history stay on your computer.
