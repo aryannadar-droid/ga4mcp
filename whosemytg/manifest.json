@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "WhoseMyTG",
-  "version": "0.7.0",
-  "description": "Read a brand's website and find its target groups (TGs): ranked by buy-intent, with reasons to buy, ad angles and landing-page heroes.",
+  "version": "0.7.1",
+  "description": "Find a brand's target groups from its website, ranked by buy-intent, with reasons to buy, ad angles and landing-page ideas.",
   "permissions": [
     "sidePanel",
     "storage",

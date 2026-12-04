@@ -1,4 +1,4 @@
-WHOSEMYTG v0.7.0 - how to load it in Chrome
+WHOSEMYTG v0.7.1 - how to load it in Chrome
 
 1. Unzip this folder somewhere permanent (Chrome reads from it every time, so don't delete it).
 2. In Chrome, open chrome://extensions
@@ -51,7 +51,7 @@ Using it:
     - Media kit: Google headlines (30) and descriptions (90), Meta primary text (125) and headlines (40),
       YouTube 5-second hooks. Character counts on every line; anything over the limit turns red.
     - SEO kit: search phrases per TG grouped by intent, content gaps (TGs with no page written for them),
-      an on-page check of the title / meta description / H1 against the hottest TG, and FAQ schema (JSON-LD).
+      and FAQ schema (JSON-LD).
     - CRO kit: message-match score (0-100) for the open page vs each TG, objection map, test hypotheses
       scored by ICE (impact, confidence, ease), and a heuristic audit (value prop above the fold, CTA clarity,
       trust signals, form/checkout friction).

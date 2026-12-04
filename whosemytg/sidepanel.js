@@ -1209,7 +1209,7 @@ function renderSources(r, meta) {
 
 const KIT_META = {
   media: ["📣", "Media kit", "Ad copy that fits every box"],
-  seo: ["🔎", "SEO kit", "Searches, gaps, on-page, FAQ schema"],
+  seo: ["🔎", "SEO kit", "Searches, content gaps, FAQ schema"],
   cro: ["🧪", "CRO kit", "Message match, objections, tests, audit"],
   design: ["🎨", "Design kit", "Palette, imagery, landing page plan"],
   annotate: ["📸", "Annotate my screen", "Scroll to the bit you care about first"],
@@ -1333,33 +1333,6 @@ function renderSeo(d) {
           ul.appendChild(row);
         });
         return ul;
-      },
-    ],
-    [
-      "On-page",
-      () => {
-        const box = el("div");
-        box.appendChild(el("p", "micro", `Checked against ${d.on_page.target_tg || "the hottest TG"}'s language, on the page you had open.`));
-        [
-          ["Title tag", d.on_page.title],
-          ["Meta description", d.on_page.meta_description],
-          ["H1", d.on_page.h1],
-        ].forEach(([k, o]) => {
-          const row = el("div", "onpage");
-          const head = el("div", "gap-head");
-          append(head, el("b", null, k), pill(o.verdict, STATUS_KIND[o.verdict] || "plain"));
-          append(row, head, el("div", "was", o.current || "(missing)"));
-          if (o.why) row.appendChild(el("p", "micro", o.why));
-          if (o.suggestion.text) {
-            const s = el("div", "now" + (o.suggestion.over ? " over" : ""));
-            append(s, el("span", null, o.suggestion.text));
-            if (o.suggestion.limit < 999) s.appendChild(el("span", "lim-count", `${o.suggestion.len}/${o.suggestion.limit}`));
-            s.appendChild(copyBtn("Copy", o.suggestion.text, "copy-icon"));
-            row.appendChild(s);
-          }
-          box.appendChild(row);
-        });
-        return box;
       },
     ],
     [
@@ -1599,7 +1572,7 @@ function renderAnnotate(d) {
 
 const LENS_RENDER = {
   media: ["Platform-ready ad copy", renderMedia],
-  seo: ["Search phrases, gaps, on-page and FAQ", renderSeo],
+  seo: ["Search phrases, gaps and FAQ", renderSeo],
   cro: ["Message match, objections, tests and audit", renderCro],
   design: ["Visual direction and landing page outline", renderDesign],
   annotate: ["Notes pinned on your screen", renderAnnotate],

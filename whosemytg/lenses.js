@@ -11,8 +11,6 @@ const LIMITS = {
   meta_primary: 125,
   meta_headline: 40,
   youtube_hook: 90,
-  seo_title: 60,
-  seo_meta: 155,
 };
 
 const MARKETS = ["Global", "India", "United States", "United Kingdom", "UAE / GCC", "Singapore", "Australia", "Canada", "Europe (EU)", "Southeast Asia"];
@@ -49,21 +47,19 @@ OUTPUT
   },
   seo: {
     label: "SEO kit",
-    blurb: "Search phrases, content gaps, on-page check, FAQ schema.",
+    blurb: "Search phrases, content gaps, FAQ schema.",
     file: "seo_kit.txt",
     system: `You are a senior SEO strategist. Using the brand, the locked TGs, the pages that were read and the site's link list, produce:
 
 1. search_phrases: for every TG, 6 to 8 phrases this person would actually type into Google, built from their first question and situation. Tag each with intent: "informational", "commercial", "transactional" or "navigational". You have no search-volume data: do not mention volumes.
 2. content_gaps: for every TG, does the site have a page written for them? status "covered", "partial" or "missing". best_page is the URL of the closest page from the pages or links given (empty if none). gap says what is missing. suggested_page gives a title, a URL slug and the angle.
-3. on_page: check the OPEN PAGE's title, meta description and H1 against the HOTTEST TG's language. For each: current (copy it exactly, empty if missing), verdict "good", "weak" or "missing", why, and suggestion. Suggested title at most ${LIMITS.seo_title} characters, meta description at most ${LIMITS.seo_meta}.
-4. faqs: for every TG, 2 or 3 FAQ questions phrased the way they would ask, starting from their first question, with answers of at most 60 words. Answers use only facts in the content; set source "site" when the content supports the answer, otherwise "hypothesis".
+3. faqs: for every TG, 2 or 3 FAQ questions phrased the way they would ask, starting from their first question, with answers of at most 60 words. Answers use only facts in the content; set source "site" when the content supports the answer, otherwise "hypothesis".
 
 ${LENS_RULES}
 
 OUTPUT
 {"search_phrases":[{"tg":"","phrases":[{"q":"","intent":"commercial"}]}],
  "content_gaps":[{"tg":"","status":"missing","best_page":"","gap":"","suggested_page":{"title":"","slug":"","angle":""}}],
- "on_page":{"target_tg":"","title":{"current":"","verdict":"weak","why":"","suggestion":""},"meta_description":{"current":"","verdict":"","why":"","suggestion":""},"h1":{"current":"","verdict":"","why":"","suggestion":""}},
  "faqs":[{"tg":"","items":[{"q":"","a":"","source":"site"}]}]}`,
   },
   cro: {
@@ -186,9 +182,6 @@ function buildLensUser(id, { report, site, market, language, budget, viewport })
     P.push("");
     P.push("=== OTHER LINKS ON THE SITE (path: link text) ===");
     P.push((site.links || []).slice(0, 70).map((l) => `${l.path}: ${l.text}`).join("\n") || "(none)");
-    P.push("");
-    P.push("=== OPEN PAGE ===");
-    P.push(anatomyText(site.anatomy));
   } else if (id === "cro") {
     P.push("=== OPEN PAGE ANATOMY ===");
     P.push(anatomyText(site.anatomy));
@@ -251,16 +244,6 @@ function normaliseLens(id, raw) {
     };
   }
   if (id === "seo") {
-    const op = d.on_page || {};
-    const opItem = (o, limit) => {
-      o = o || {};
-      return {
-        current: str(o.current),
-        verdict: (str(o.verdict) || "weak").toLowerCase(),
-        why: str(o.why),
-        suggestion: limit ? lim(o.suggestion, limit) : lim(o.suggestion, 999),
-      };
-    };
     return {
       search_phrases: arr(d.search_phrases).map((s) => ({
         tg: str(s && s.tg),
@@ -280,12 +263,6 @@ function normaliseLens(id, raw) {
           suggested_page: { title: str(sp.title), slug: str(sp.slug), angle: str(sp.angle) },
         };
       }),
-      on_page: {
-        target_tg: str(op.target_tg),
-        title: opItem(op.title, LIMITS.seo_title),
-        meta_description: opItem(op.meta_description, LIMITS.seo_meta),
-        h1: opItem(op.h1),
-      },
       faqs: arr(d.faqs).map((f) => ({
         tg: str(f && f.tg),
         items: arr(f && f.items)
@@ -449,15 +426,6 @@ function lensToMarkdown(id, data) {
         }`
       )
     );
-    L.push(`### On-page check (for ${d.on_page.target_tg || "the hottest TG"})`);
-    [
-      ["Title", d.on_page.title],
-      ["Meta description", d.on_page.meta_description],
-      ["H1", d.on_page.h1],
-    ].forEach(([k, o]) => {
-      L.push(`- **${k}** [${o.verdict}]: "${o.current || "(missing)"}". ${o.why}`);
-      if (o.suggestion.text) L.push(`  - Suggested: ${o.suggestion.limit < 999 ? limLine(o.suggestion) : o.suggestion.text}`);
-    });
     L.push("### FAQs");
     d.faqs.forEach((f) => {
       L.push(`**${f.tg}**`);
@@ -528,18 +496,6 @@ function lensToHtml(id, d) {
         (g) =>
           `<li><b>${e(g.tg)}</b> <span class="tag">${e(g.status)}</span> ${e(g.gap)}${g.best_page ? ` Closest: ${e(g.best_page)}.` : ""}${
             g.suggested_page.title ? ` Suggested: "${e(g.suggested_page.title)}" /${e(g.suggested_page.slug.replace(/^\//, ""))}` : ""
-          }</li>`
-      )
-      .join("")}</ul>`;
-    h += `<h3>On-page check (for ${e(d.on_page.target_tg || "the hottest TG")})</h3><ul>${[
-      ["Title", d.on_page.title],
-      ["Meta description", d.on_page.meta_description],
-      ["H1", d.on_page.h1],
-    ]
-      .map(
-        ([k, o]) =>
-          `<li><b>${k}</b> <span class="tag">${e(o.verdict)}</span> "${e(o.current || "(missing)")}". ${e(o.why)}${
-            o.suggestion.text ? `<br>Suggested: ${e(o.suggestion.text)}${o.suggestion.limit < 999 ? ` <small class="${o.suggestion.over ? "over" : "ok"}">${o.suggestion.len}/${o.suggestion.limit}</small>` : ""}` : ""
           }</li>`
       )
       .join("")}</ul>`;
