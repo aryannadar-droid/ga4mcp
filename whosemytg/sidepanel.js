@@ -168,6 +168,8 @@ function fillDrawerInputs() {
   $("apiKey").value = draft.keys[id] || "";
   $("apiKey").placeholder = p.keyOptional ? "Optional for local servers" : `Paste your ${p.label} key`;
   $("keyBlock").hidden = !!p.noKey;
+  $("modelBlock").hidden = !!p.noKey;
+  $("loadModels").hidden = !!p.noKey;
   $("keyLabel").textContent = `${p.label} key`;
   $("keyLink").hidden = !p.keyUrl;
   $("keyLink").href = p.keyUrl || "#";

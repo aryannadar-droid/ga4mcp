@@ -7,17 +7,18 @@ const CLOUD_URL = typeof WHOSEMYTG_CLOUD_URL === "string" ? WHOSEMYTG_CLOUD_URL.
 const PROVIDERS = {
   cloud: {
     label: "WhoseMyTG Cloud",
-    blurb: "No key needed. Runs on NVIDIA through our service.",
+    blurb: "No key needed. Fast models, with automatic backup.",
     free: true,
     kind: "openai",
     base: CLOUD_URL + "/v1",
-    model: "mistralai/mistral-large-4-1t-a52b",
-    fallbacks: ["moonshotai/kimi-k3.1-pro", "nvidia/nemotron-3.5-lightning-30b-a3b", "z-ai/glm-5.3-flash"],
+    model: "auto", // the worker picks the model (Groq first, NVIDIA as backup)
+    fallbacks: [],
     keyUrl: "",
     noKey: true,
     keyOptional: true,
-    budget: { home: 6000, page: 3000, extra: 5 },
-    maxOut: 6000,
+    // Sized for Groq's free per-minute token cap, which the worker tries first.
+    budget: { home: 3500, page: 1800, extra: 3 },
+    maxOut: 3600,
     tokenParam: "max_tokens",
   },
   nvidia: {

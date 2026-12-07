@@ -1,8 +1,8 @@
 # WhoseMyTG Cloud (Cloudflare Worker)
 
-Lets the extension work without users pasting a key. The Worker keeps your NVIDIA key as an
-encrypted secret and forwards requests to NVIDIA. It only answers your extension, only allows
-the four models the extension uses, and caps request and response size. Nothing is stored or logged by this code.
+Lets the extension work without users pasting a key. The Worker keeps your AI keys as encrypted
+secrets and forwards requests: Groq first (fast), NVIDIA as automatic backup. It only answers your
+extension, picks the models itself, and caps request and response size. Nothing is stored or logged by this code.
 
 ## One-time setup (about 10 minutes, free)
 
@@ -12,7 +12,10 @@ the four models the extension uses, and caps request and response size. Nothing 
    npx wrangler login
    ```
    A browser opens: sign up / log in to Cloudflare (free plan) and click Allow.
-3. Add your NVIDIA key as a secret (paste it when asked; it is never saved in any file):
+3. Add your keys as secrets (paste each when asked; never saved in any file). Groq is the fast one; NVIDIA is the backup:
+   ```bash
+   npx wrangler secret put GROQ_API_KEY
+   ```
    ```bash
    npx wrangler secret put NVIDIA_API_KEY
    ```
@@ -35,3 +38,6 @@ the four models the extension uses, and caps request and response size. Nothing 
 - Everyone shares your NVIDIA key's rate limit. If it gets busy, users can still switch to their own key in Settings.
 - NVIDIA's free key is meant for trying models. For real traffic, move to a paid NVIDIA plan: just replace the secret (step 3) and redeploy.
 - To change your key later: repeat step 3. To shut it off: `npx wrangler delete`.
+
+## Changing models
+Add a Text variable `GROQ_MODEL` or `NVIDIA_MODEL` in Settings > Variables and Secrets, then Deploy. No extension release needed.

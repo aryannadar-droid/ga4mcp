@@ -3,5 +3,5 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-# Your extension's ID from chrome://extensions (and the store ID once published), comma-separated.
+# Your extension's IDs from chrome://extensions and the Web Store, comma-separated.
 ALLOWED_ORIGINS = "chrome-extension://REPLACE_WITH_EXTENSION_ID"
