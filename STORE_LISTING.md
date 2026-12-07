@@ -74,7 +74,7 @@ Stores the user's settings on their own device: chosen AI provider, their API ke
 Stores the history of past analyses on the user's device (up to 8 per brand, including results and optional screenshots), which can exceed the default storage quota. The data never leaves the browser.
 
 **Host permission use:**
-Fixed host permissions are only the AI providers the user can choose (NVIDIA, Groq, Google Gemini, OpenAI, Anthropic, OpenRouter, Mistral, DeepSeek, xAI), so the extension can send the page text to the provider the user picked, with the user's own key. Access to other websites is optional and requested at runtime, per site, only when the user clicks "Find my TGs" on that site. It is used to read that site's public pages, and for a custom AI endpoint if the user sets one.
+whosemytg-cloud.singhaarya2828.workers.dev is our own relay that forwards the page text to NVIDIA so users do not need their own key; it stores nothing. Fixed host permissions are only the AI providers the user can choose (NVIDIA, Groq, Google Gemini, OpenAI, Anthropic, OpenRouter, Mistral, DeepSeek, xAI), so the extension can send the page text to the provider the user picked, with the user's own key. Access to other websites is optional and requested at runtime, per site, only when the user clicks "Find my TGs" on that site. It is used to read that site's public pages, and for a custom AI endpoint if the user sets one.
 
 **Remote code:** No, I am not using remote code. (All code is in the package; the slides library is bundled.)
 
