@@ -91,6 +91,11 @@ async function getSettings() {
   }
   s.models = s.models || {};
   if (!PROVIDERS[s.provider] || (s.provider === "cloud" && !CLOUD_URL)) s.provider = DEFAULT_PROVIDER;
+  // A provider saved before the no-key option existed, with no key: use the no-key option instead.
+  if (CLOUD_URL && s.provider !== "cloud" && s.provider !== "custom" && !(s.keys && s.keys[s.provider])) {
+    s.provider = "cloud";
+    await chrome.storage.local.set({ provider: "cloud" });
+  }
   Object.assign(settingsCache, s);
   return settingsCache;
 }
