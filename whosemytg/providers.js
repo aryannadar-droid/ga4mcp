@@ -16,6 +16,7 @@ const PROVIDERS = {
     keyUrl: "",
     noKey: true,
     keyOptional: true,
+    noRetry: true, // the worker already falls back between providers
     // Sized for Groq's free per-minute token cap, which the worker tries first.
     budget: { home: 3500, page: 1800, extra: 3 },
     maxOut: 3600,
@@ -473,7 +474,7 @@ async function callProvider(args) {
         if (e.kind === "notfound" && model === args.model) throw e;
         lastErr = e;
         tried.push(model);
-        if (e.kind === "transient" && thinking) {
+        if (e.kind === "transient" && thinking && !p.noRetry) {
           await sleep(RETRY_DELAY_MS);
           continue; // one more go on the same model
         }
@@ -483,7 +484,7 @@ async function callProvider(args) {
   }
   throw new UserError(
     (lastErr ? lastErr.message : `${p.label} is busy.`) +
-      (tried.length ? " Tried: " + [...new Set(tried)].join(", ") + "." : "") +
+      (tried.filter((m) => m !== "auto").length ? " Tried: " + [...new Set(tried)].join(", ") + "." : "") +
       " Give it a minute, or switch provider in Settings."
   );
 }
