@@ -42,7 +42,7 @@ BRING YOUR OWN AI KEY
 Works with most major AI providers, including several with free tiers, plus any OpenAI-compatible endpoint. Pick one in Settings and paste your key. Your key stays in your browser and is sent only to the provider you choose.
 
 PRIVACY
-WhoseMyTG has no servers and collects nothing. It sends only public page text to the AI provider you pick. Settings and history stay on your computer.
+WhoseMyTG collects nothing. It sends only public page text to the AI provider you pick (by default through a relay to NVIDIA that keeps nothing). Settings and history stay on your computer.
 
 Scores and "educated guesses" are AI judgement from the website, so validate them with real data before you spend the media budget.
 
@@ -96,10 +96,10 @@ Then tick all three certifications:
 
 WhoseMyTG Privacy Policy — made by Aarya
 
-WhoseMyTG does not collect, store or sell any personal data. The developer runs no servers and receives no data.
+WhoseMyTG does not collect, store or sell any personal data. The only service we run is a relay that forwards page text to NVIDIA for the "WhoseMyTG Cloud" option; it keeps nothing.
 
 What the extension handles:
-- Website content: when you click "Find my TGs", the public text of the website in your current tab is sent directly from your browser to the AI provider you selected (e.g. Groq, Google Gemini, OpenAI, Anthropic), using your own API key, to generate the analysis.
+- Website content: when you click "Find my TGs", the public text of the website in your current tab is sent to the AI provider you selected. With the default "WhoseMyTG Cloud" option it passes through our relay service to NVIDIA's AI service and is not stored or logged by us. With any other provider it goes directly from your browser to that provider (e.g. Groq, Google Gemini, OpenAI, Anthropic), using your own API key, to generate the analysis.
 - Your API key: stored only in your browser's local extension storage and sent only to the provider it belongs to.
 - Settings and history: stored only in your browser. Uninstalling the extension deletes them.
 

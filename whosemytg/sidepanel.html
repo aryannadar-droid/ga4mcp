@@ -144,7 +144,7 @@
       <p class="micro">Anything that speaks the OpenAI <code>/chat/completions</code> format. Chrome will ask once for permission to call it.</p>
     </div>
 
-    <div class="block">
+    <div class="block" id="keyBlock">
       <label class="label" for="apiKey"><span id="keyLabel">API key</span> <a id="keyLink" href="#" target="_blank" rel="noopener">Get a key ↗</a></label>
       <div class="keyrow">
         <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key">
@@ -164,7 +164,7 @@
       <button id="loadModels" class="btn" type="button">Load my models</button>
     </div>
     <p id="settingsMsg" class="micro msg" role="status"></p>
-    <p class="credit">WhoseMyTG v0.8.0 · Made with ☕ by <b>Aarya</b></p>
+    <p class="credit">WhoseMyTG v0.9.0 · Made with ☕ by <b>Aarya</b></p>
   </aside>
 
   <aside id="sheet" class="sheet" hidden aria-label="Kit results">
@@ -196,6 +196,7 @@
   <script src="vendor/pptxgen.bundle.js"></script>
   <script src="prompt.js"></script>
   <script src="lib.js"></script>
+  <script src="config.js"></script>
   <script src="providers.js"></script>
   <script src="lenses.js"></script>
   <script src="sidepanel.js"></script>

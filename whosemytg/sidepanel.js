@@ -57,7 +57,7 @@ const ERROR_TITLES = ["Plot twist.", "Well, that didn't go to plan.", "Hmm. Smal
 // ---------- settings ----------
 
 const settingsCache = {
-  provider: "nvidia",
+  provider: DEFAULT_PROVIDER,
   keys: {},
   models: {},
   customBase: "",
@@ -69,7 +69,7 @@ const settingsCache = {
 
 async function getSettings() {
   const s = await chrome.storage.local.get({
-    provider: "nvidia",
+    provider: DEFAULT_PROVIDER,
     keys: null,
     models: null,
     customBase: "",
@@ -90,7 +90,7 @@ async function getSettings() {
     await chrome.storage.local.remove(["apiKey", "model", "groqKey", "groqModel"]);
   }
   s.models = s.models || {};
-  if (!PROVIDERS[s.provider]) s.provider = "nvidia";
+  if (!PROVIDERS[s.provider] || (s.provider === "cloud" && !CLOUD_URL)) s.provider = DEFAULT_PROVIDER;
   Object.assign(settingsCache, s);
   return settingsCache;
 }
@@ -162,6 +162,7 @@ function fillDrawerInputs() {
   const p = PROVIDERS[id];
   $("apiKey").value = draft.keys[id] || "";
   $("apiKey").placeholder = p.keyOptional ? "Optional for local servers" : `Paste your ${p.label} key`;
+  $("keyBlock").hidden = !!p.noKey;
   $("keyLabel").textContent = `${p.label} key`;
   $("keyLink").hidden = !p.keyUrl;
   $("keyLink").href = p.keyUrl || "#";

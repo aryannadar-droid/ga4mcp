@@ -2,7 +2,24 @@
 // straight from the browser with the user's own key, which never leaves chrome.storage.local.
 // Depends on nothing; sidepanel.js uses PROVIDERS, callProvider, listModels and ApiError.
 
+const CLOUD_URL = typeof WHOSEMYTG_CLOUD_URL === "string" ? WHOSEMYTG_CLOUD_URL.replace(/\/+$/, "") : "";
+
 const PROVIDERS = {
+  cloud: {
+    label: "WhoseMyTG Cloud",
+    blurb: "No key needed. Runs on NVIDIA through our service.",
+    free: true,
+    kind: "openai",
+    base: CLOUD_URL + "/v1",
+    model: "mistralai/mistral-large-4-1t-a52b",
+    fallbacks: ["moonshotai/kimi-k3.1-pro", "nvidia/nemotron-3.5-lightning-30b-a3b", "z-ai/glm-5.3-flash"],
+    keyUrl: "",
+    noKey: true,
+    keyOptional: true,
+    budget: { home: 6000, page: 3000, extra: 5 },
+    maxOut: 6000,
+    tokenParam: "max_tokens",
+  },
   nvidia: {
     label: "NVIDIA",
     blurb: "Free key, open models on NVIDIA's cloud.",
@@ -136,7 +153,7 @@ const PROVIDERS = {
   },
 };
 
-const PROVIDER_ORDER = ["nvidia", "groq", "gemini", "openai", "anthropic", "openrouter", "mistral", "deepseek", "xai", "custom"];
+const PROVIDER_ORDER = [...(CLOUD_URL ? ["cloud"] : []), "nvidia", "groq", "gemini", "openai", "anthropic", "openrouter", "mistral", "deepseek", "xai", "custom"];
 
 let IDLE_MS = 60000; // give up on a streaming model if it sends nothing for this long
 let REQUEST_TIMEOUT_MS = 120000;
@@ -505,6 +522,8 @@ async function listModels(id, apiKey, settings) {
   return names.sort();
 }
 
+const DEFAULT_PROVIDER = CLOUD_URL ? "cloud" : "nvidia";
+
 if (typeof module !== "undefined") {
-  module.exports = { PROVIDERS, PROVIDER_ORDER, callProvider, listModels, mapError, ApiError, UserError };
+  module.exports = { DEFAULT_PROVIDER, PROVIDERS, PROVIDER_ORDER, callProvider, listModels, mapError, ApiError, UserError };
 }
