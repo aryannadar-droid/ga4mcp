@@ -1,4 +1,4 @@
-WHOSEMYTG v0.7.3 - how to load it in Chrome
+WHOSEMYTG v0.8.0 - how to load it in Chrome
 
 1. Unzip this folder somewhere permanent (Chrome reads from it every time, so don't delete it).
 2. In Chrome, open chrome://extensions
@@ -10,6 +10,7 @@ WHOSEMYTG v0.7.3 - how to load it in Chrome
 
 First-time setup (once per person): bring your own AI key
 6. Click the WhoseMyTG icon. Settings opens. Pick ANY provider and paste your own key:
+   - NVIDIA (free, default): https://build.nvidia.com/settings/api-keys
    - Groq (free):         https://console.groq.com/keys
    - Google Gemini (free): https://aistudio.google.com/apikey
    - Mistral (free tier): https://console.mistral.ai/api-keys

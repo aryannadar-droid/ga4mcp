@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WhoseMyTG",
-  "version": "0.7.3",
+  "version": "0.8.0",
   "author": "Aarya",
   "description": "Find a brand's target groups from its website, ranked by buy-intent, with reasons to buy, ad angles and landing-page ideas.",
   "permissions": [
@@ -13,6 +13,7 @@
     "unlimitedStorage"
   ],
   "host_permissions": [
+    "https://integrate.api.nvidia.com/*",
     "https://generativelanguage.googleapis.com/*",
     "https://api.groq.com/*",
     "https://api.openai.com/*",

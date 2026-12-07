@@ -3,6 +3,20 @@
 // Depends on nothing; sidepanel.js uses PROVIDERS, callProvider, listModels and ApiError.
 
 const PROVIDERS = {
+  nvidia: {
+    label: "NVIDIA",
+    blurb: "Free key, open models on NVIDIA's cloud.",
+    free: true,
+    kind: "openai",
+    base: "https://integrate.api.nvidia.com/v1",
+    model: "mistralai/mistral-large-4-1t-a52b",
+    fallbacks: ["moonshotai/kimi-k3.1-pro", "nvidia/nemotron-3.5-lightning-30b-a3b", "z-ai/glm-5.3-flash"],
+    keyUrl: "https://build.nvidia.com/settings/api-keys",
+    budget: { home: 6000, page: 3000, extra: 5 },
+    maxOut: 6000,
+    tokenParam: "max_tokens",
+    hideModel: /embed|rerank|guard|safety|reward|parse|vlm|clip|retriever|ocr|asr|tts|riva|translate|detector|cosmos|ising|gliner|pii|starcoder|decider|-vl-|omni|bolt/i,
+  },
   groq: {
     label: "Groq",
     blurb: "Free key, very fast. Reads less of each site.",
@@ -122,7 +136,7 @@ const PROVIDERS = {
   },
 };
 
-const PROVIDER_ORDER = ["groq", "gemini", "openai", "anthropic", "openrouter", "mistral", "deepseek", "xai", "custom"];
+const PROVIDER_ORDER = ["nvidia", "groq", "gemini", "openai", "anthropic", "openrouter", "mistral", "deepseek", "xai", "custom"];
 
 let IDLE_MS = 60000; // give up on a streaming model if it sends nothing for this long
 let REQUEST_TIMEOUT_MS = 120000;

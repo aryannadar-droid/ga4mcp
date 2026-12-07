@@ -57,7 +57,7 @@ const ERROR_TITLES = ["Plot twist.", "Well, that didn't go to plan.", "Hmm. Smal
 // ---------- settings ----------
 
 const settingsCache = {
-  provider: "groq",
+  provider: "nvidia",
   keys: {},
   models: {},
   customBase: "",
@@ -69,7 +69,7 @@ const settingsCache = {
 
 async function getSettings() {
   const s = await chrome.storage.local.get({
-    provider: "groq",
+    provider: "nvidia",
     keys: null,
     models: null,
     customBase: "",
@@ -90,7 +90,7 @@ async function getSettings() {
     await chrome.storage.local.remove(["apiKey", "model", "groqKey", "groqModel"]);
   }
   s.models = s.models || {};
-  if (!PROVIDERS[s.provider]) s.provider = "groq";
+  if (!PROVIDERS[s.provider]) s.provider = "nvidia";
   Object.assign(settingsCache, s);
   return settingsCache;
 }
